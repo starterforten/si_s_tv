@@ -12,13 +12,15 @@
 <style>
 body {
     margin: 0;
+    padding: 20px 0; /* Adds breathing room when scrolling in landscape */
+    box-sizing: border-box;
     background: #111;
     color: white;
-    font-family: 'Montserrat', sans-serif; /* Changed from Arial to Montserrat */
+    font-family: 'Montserrat', sans-serif;
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    min-height: 100dvh; /* Changed from height: 100vh */
 }
 .container {
     text-align: center;
