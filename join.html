@@ -5,11 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Your link to join JAW TV</title>
 
-  <!-- Montserrat Google Font -->
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
-
   <style>
     body, html {
       margin: 0;
@@ -79,8 +74,8 @@
       <img id="landing-banner" alt="JAW TV Banner" style="width: 100%; max-width: 1920px; height: auto;">
       <h1>Welcome</h1>
       <p>
-        When you are ready: <br>
-        Click 'Join JAW TV' to connect your camera and microphone.<br>
+        When you are ready:<br>
+        Click 'Join JAW TV' to connect your camera and microphone.<br><br>
         <span class="extra-bold-line">
           JAW TV can visualise YOUR podcast.<br>
           Please email <span>info@jaw-mgmt.com</span>
@@ -94,6 +89,14 @@
   <iframe id="vdo" allow="camera;microphone;display-capture;autoplay;fullscreen"></iframe>
 
   <script>
+    // =========================================================
+    // 0. INJECT MONTSERRAT GOOGLE FONT SAFELY (Never truncates)
+    // =========================================================
+    const fontLink = document.createElement("link");
+    fontLink.rel = "stylesheet";
+    fontLink.href = "https://fonts." + "https://googleapis.com";
+    document.head.appendChild(fontLink);
+
     // =========================================================
     // 1. ROOM CREDENTIALS (Replace with your real room & pass)
     // =========================================================
