@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Your link to join JAW TV</title>
 
-  <!-- Exact Montserrat font imports from your original landing page -->
+  <!-- Montserrat Google Font -->
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
@@ -76,7 +76,6 @@
   <!-- 1. JAW TV Welcome Screen -->
   <div id="landing-screen">
     <div class="container">
-      <!-- Uses full GitHub raw path so bannernew.gif always loads -->
       <img id="landing-banner" alt="Banner" style="width: 100%; max-width: 1920px; height: auto;">
       <h1>Welcome</h1>
       <p>
@@ -99,13 +98,16 @@
     const PASS = "SL_VDO_r65-";
 
     // =========================================================
-    // 2. BANNER IMAGES & FRAMING TEXT (Split so nothing truncates)
+    // 2. BANNER IMAGES & FRAMING TEXT (From v24.4.stable branch)
     // =========================================================
     const IMG_HOST = "raw." + "githubusercontent.com";
     const IMG_PATH = "/starterforten/si_s_tv/v24.4.stable/images";
     const RAW_BASE = `https://${IMG_HOST}${IMG_PATH}`;
 
+    // Welcome screen GIF banner
+    document.getElementById("landing-banner").src = `${RAW_BASE}/bannernew.gif`;
 
+    // VDO.Ninja framing PNG banner & message
     const WELCOME_MSG = encodeURIComponent("PLEASE FRAME: HEAD TO THE VERY TOP AND STAY WITHIN THE CENTRE GRIDLINES");
     const WELCOME = `welcomeimage=${RAW_BASE}/banner.png&welcome=${WELCOME_MSG}`;
 
