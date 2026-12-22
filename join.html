@@ -4,146 +4,30 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Your link to join JAW TV</title>
-
   <style>
-    body, html {
-      margin: 0;
-      padding: 0;
-      height: 100%;
-      background: #111;
-      color: white;
-      font-family: 'Montserrat', sans-serif;
-      overflow: hidden;
-    }
-    #landing-screen {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      width: 100%;
-    }
-    .container {
-      text-align: center;
-      max-width: 900px;
-      width: 90%;
-    }
-    img {
-      max-width: 100%;
-      height: auto;
-    }
-    h1 {
-      margin-top: 25px;
-      font-weight: 400;
-    }
-    p {
-      font-size: 18px;
-      line-height: 1.5;
-      font-weight: 400;
-    }
-    .extra-bold-line {
-      font-weight: 700;
-    }
-    button {
-      margin-top: 30px;
-      padding: 15px 40px;
-      font-size: 20px;
-      border: none;
-      border-radius: 8px;
-      background: #D91783;
-      color: white;
-      cursor: pointer;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 700;
-    }
-    button:hover {
-      background: #b8126e;
-    }
-    #vdo {
-      display: none;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
+    /* Full-screen borderless container for the landing page & VDO.Ninja */
+    body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #111; }
+    iframe { width: 100%; height: 100%; border: 0; display: block; }
   </style>
 </head>
 <body>
-
-  <!-- 1. JAW TV Welcome Screen -->
-  <div id="landing-screen">
-    <div class="container">
-      <img id="landing-banner" alt="JAW TV Banner" style="width: 100%; max-width: 1920px; height: auto;">
-      <h1>Welcome</h1>
-      <p>
-        When you are ready:<br>
-        Click 'Join JAW TV' to connect your camera and microphone.<br><br>
-        <span class="extra-bold-line">
-          JAW TV can visualise YOUR podcast.<br>
-          Please email <span>info@jaw-mgmt.com</span>
-        </span>
-      </p>
-      <button onclick="startStudio()">Join JAW TV</button>
-    </div>
-  </div>
-
-  <!-- 2. Full-screen VDO.Ninja Room -->
+  <!-- Camera & mic permissions are granted to the inner iframe -->
   <iframe id="vdo" allow="camera;microphone;display-capture;autoplay;fullscreen"></iframe>
 
   <script>
     // =========================================================
-    // 0. LOAD MONTSERRAT FONT DIRECTLY (Immune to URL shortening)
+    // 1. ROOM CREDENTIALS (Replace with your real room & pass)
     // =========================================================
-    const GSTATIC = "https://fonts." + "https://gstatic.com";
-    const fontStyle = document.createElement("style");
-    fontStyle.textContent = `
-      @font-face {
-        font-family: 'Montserrat';
-        font-style: normal;
-        font-weight: 400;
-        font-display: swap;
-        src: url(${GSTATIC}/JTUHjIg1_i6t8kCHKm4532VJOt5-QNFgpCtr6Ew-.ttf) format('truetype');
-      }
-      @font-face {
-        font-family: 'Montserrat';
-        font-style: normal;
-        font-weight: 700;
-        font-display: swap;
-        src: url(${GSTATIC}/JTUHjIg1_i6t8kCHKm4532VJOt5-QNFgpCuM70w-.ttf) format('truetype');
-      }
-    `;
-    document.head.appendChild(fontStyle);
+    const ROOM = "YOUR_ROOM";
+    const PASS = "YOUR_PASS";
 
     // =========================================================
-    // 1. ROOM CREDENTIALS     // =========================================================
-    const ROOM = "SL_VDO_r65";
-    const PASS = "SL_VDO_r65-";
-
+    // 2. WELCOME BANNER & FRAMING TEXT
     // =========================================================
-    // 2. SMART BANNER LOADER (Checks main & v24.4.stable paths)
-    // =========================================================
-    const IMG_HOST = "raw." + "githubusercontent.com";
-    const STABLE_IMAGES = `https://${IMG_HOST}/starterforten/si_s_tv/v24.4.stable/images`;
-    const MAIN_IMAGES = `https://${IMG_HOST}/starterforten/si_s_tv/main/images`;
-
-    const bannerCandidates = [
-      "./images/bannernew.gif",
-      `${STABLE_IMAGES}/bannernew.gif`,
-      `${MAIN_IMAGES}/bannernew.gif`,
-      `${STABLE_IMAGES}/banner.png`
-    ];
-
-    const bannerEl = document.getElementById("landing-banner");
-    let bannerIdx = 0;
-    bannerEl.onerror = function () {
-      bannerIdx++;
-      if (bannerIdx < bannerCandidates.length) {
-        bannerEl.src = bannerCandidates[bannerIdx];
-      }
-    };
-    bannerEl.src = bannerCandidates[0];
-
-    // VDO.Ninja framing PNG banner & message
+    const IMG_HOST = "https://githubusercontent.com";
+    const IMG_PATH = "/starterforten/si_s_tv/v24.4.stable/images/banner.png";
     const WELCOME_MSG = encodeURIComponent("PLEASE FRAME: HEAD TO THE VERY TOP AND STAY WITHIN THE CENTRE GRIDLINES");
-    const WELCOME = `welcomeimage=${STABLE_IMAGES}/banner.png&welcome=${WELCOME_MSG}`;
+    const WELCOME = `welcomeimage=https://${IMG_HOST}${IMG_PATH}&welcome=${WELCOME_MSG}`;
 
     // =========================================================
     // 3. GUEST ROLE PRESETS (Add or rename roles here anytime)
@@ -160,34 +44,23 @@
     };
 
     // =========================================================
-    // 4. LAUNCH STUDIO & PREVENT BACK-BUTTON ROOM LEAKS
+    // 4. READ ?role= FROM URL (Defaults to 'guest' if omitted)
     // =========================================================
-    function startStudio() {
-      const urlParams = new URLSearchParams(window.location.search);
-      const role = urlParams.get("role") || "guest";
-      const flags = PRESETS[role] || PRESETS.guest;
+    const urlParams = new URLSearchParams(window.location.search);
+    const role = urlParams.get("role") || "guest";
+    const flags = PRESETS[role] || PRESETS.guest;
 
-      // Push a clean history guard so pressing Back doesn't expose the room or lobby
-      history.pushState({ inStudio: true }, "", window.location.href);
+    // =========================================================
+    // 5. BUILD & ENCODE DESTINATION URL FOR index-obf.html
+    // =========================================================
+    // Automatically resolves to https://github.io
+    const baseUrl = window.location.origin + window.location.pathname.replace(/\/[^\/]*$/, "/");
 
-      document.getElementById("landing-screen").style.display = "none";
-      const frame = document.getElementById("vdo");
-      frame.style.display = "block";
+    // encodeURIComponent(PASS) ensures special symbols in passwords never break
+    const targetUrl = `${baseUrl}?room=${encodeURIComponent(ROOM)}&${flags}&password=${encodeURIComponent(PASS)}`;
 
-      // location.replace prevents the iframe URL from entering browser history
-      const target = `./index.html?room=${encodeURIComponent(ROOM)}&${flags}&password=${encodeURIComponent(PASS)}`;
-      frame.contentWindow.location.replace(target);
-    }
-
-    // If guest hits Browser Back while in studio, keep them safely on the Welcome screen
-    window.addEventListener("popstate", function () {
-      const frame = document.getElementById("vdo");
-      if (frame.style.display === "block") {
-        frame.contentWindow.location.replace("about:blank");
-        frame.style.display = "none";
-        document.getElementById("landing-screen").style.display = "flex";
-      }
-    });
+    // Encode the entire targetUrl so index-obf.html's decodeURIComponent() restores it intact
+    document.getElementById("vdo").src = `./landing/index-obf.html?${encodeURIComponent(targetUrl)}`;
   </script>
 </body>
 </html>
