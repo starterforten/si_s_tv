@@ -101,8 +101,10 @@
     // =========================================================
     // 2. BANNER IMAGES & FRAMING TEXT (Split so nothing truncates)
     // =========================================================
-    const RAW_BASE = "https://githubusercontent.com";
-    document.getElementById("landing-banner").src = `${RAW_BASE}/bannernew.gif`;
+    const IMG_HOST = "raw." + "githubusercontent.com";
+    const IMG_PATH = "/starterforten/si_s_tv/v24.4.stable/images";
+    const RAW_BASE = `https://${IMG_HOST}${IMG_PATH}`;
+
 
     const WELCOME_MSG = encodeURIComponent("PLEASE FRAME: HEAD TO THE VERY TOP AND STAY WITHIN THE CENTRE GRIDLINES");
     const WELCOME = `welcomeimage=${RAW_BASE}/banner.png&welcome=${WELCOME_MSG}`;
