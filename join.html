@@ -90,16 +90,30 @@
 
   <script>
     // =========================================================
-    // 0. INJECT MONTSERRAT GOOGLE FONT SAFELY (Never truncates)
+    // 0. LOAD MONTSERRAT FONT DIRECTLY (Immune to URL shortening)
     // =========================================================
-    const fontLink = document.createElement("link");
-    fontLink.rel = "stylesheet";
-    fontLink.href = "https://fonts." + "google" + "https://apis.com";
-    document.head.appendChild(fontLink);
+    const GSTATIC = "https://fonts." + "https://gstatic.com";
+    const fontStyle = document.createElement("style");
+    fontStyle.textContent = `
+      @font-face {
+        font-family: 'Montserrat';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url(${GSTATIC}/JTUHjIg1_i6t8kCHKm4532VJOt5-QNFgpCtr6Ew-.ttf) format('truetype');
+      }
+      @font-face {
+        font-family: 'Montserrat';
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url(${GSTATIC}/JTUHjIg1_i6t8kCHKm4532VJOt5-QNFgpCuM70w-.ttf) format('truetype');
+      }
+    `;
+    document.head.appendChild(fontStyle);
 
     // =========================================================
-    // 1. ROOM CREDENTIALS (Replace with your real room & pass)
-    // =========================================================
+    // 1. ROOM CREDENTIALS     // =========================================================
     const ROOM = "SL_VDO_r65";
     const PASS = "SL_VDO_r65-";
 
