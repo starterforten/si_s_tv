@@ -76,12 +76,15 @@
   <!-- 1. JAW TV Welcome Screen -->
   <div id="landing-screen">
     <div class="container">
-      <img id="landing-banner" alt="Banner" style="width: 100%; max-width: 1920px; height: auto;">
+      <img id="landing-banner" alt="JAW TV Banner" style="width: 100%; max-width: 1920px; height: auto;">
       <h1>Welcome</h1>
       <p>
         When you are ready: <br>
         Click 'Join JAW TV' to connect your camera and microphone.<br>
-        <span class="extra-bold-line">JAW TV can visualise YOUR podcast. Please email <span>info@jaw-mgmt.com</span></span>
+        <span class="extra-bold-line">
+          JAW TV can visualise YOUR podcast.<br>
+          Please email <span>info@jaw-mgmt.com</span>
+        </span>
       </p>
       <button onclick="startStudio()">Join JAW TV</button>
     </div>
@@ -98,18 +101,32 @@
     const PASS = "SL_VDO_r65-";
 
     // =========================================================
-    // 2. BANNER IMAGES & FRAMING TEXT (From v24.4.stable branch)
+    // 2. SMART BANNER LOADER (Checks main & v24.4.stable paths)
     // =========================================================
     const IMG_HOST = "raw." + "githubusercontent.com";
-    const IMG_PATH = "/starterforten/si_s_tv/v24.4.stable/images";
-    const RAW_BASE = `https://${IMG_HOST}${IMG_PATH}`;
+    const STABLE_IMAGES = `https://${IMG_HOST}/starterforten/si_s_tv/v24.4.stable/images`;
+    const MAIN_IMAGES = `https://${IMG_HOST}/starterforten/si_s_tv/main/images`;
 
-    // Welcome screen GIF banner
-    document.getElementById("landing-banner").src = `${RAW_BASE}/bannernew.gif`;
+    const bannerCandidates = [
+      "./images/bannernew.gif",
+      `${STABLE_IMAGES}/bannernew.gif`,
+      `${MAIN_IMAGES}/bannernew.gif`,
+      `${STABLE_IMAGES}/banner.png`
+    ];
+
+    const bannerEl = document.getElementById("landing-banner");
+    let bannerIdx = 0;
+    bannerEl.onerror = function () {
+      bannerIdx++;
+      if (bannerIdx < bannerCandidates.length) {
+        bannerEl.src = bannerCandidates[bannerIdx];
+      }
+    };
+    bannerEl.src = bannerCandidates[0];
 
     // VDO.Ninja framing PNG banner & message
     const WELCOME_MSG = encodeURIComponent("PLEASE FRAME: HEAD TO THE VERY TOP AND STAY WITHIN THE CENTRE GRIDLINES");
-    const WELCOME = `welcomeimage=${RAW_BASE}/banner.png&welcome=${WELCOME_MSG}`;
+    const WELCOME = `welcomeimage=${STABLE_IMAGES}/banner.png&welcome=${WELCOME_MSG}`;
 
     // =========================================================
     // 3. GUEST ROLE PRESETS (Add or rename roles here anytime)
