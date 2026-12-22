@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Your link to join JAW TV</title>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+
   <style>
     body, html {
       margin: 0;
@@ -90,29 +94,6 @@
 
   <script>
     // =========================================================
-    // 0. LOAD MONTSERRAT FONT DIRECTLY (Immune to URL shortening)
-    // =========================================================
-    const GSTATIC = "https://fonts." + "https://gstatic.com";
-    const fontStyle = document.createElement("style");
-    fontStyle.textContent = `
-      @font-face {
-        font-family: 'Montserrat';
-        font-style: normal;
-        font-weight: 400;
-        font-display: swap;
-        src: url(${GSTATIC}/JTUHjIg1_i6t8kCHKm4532VJOt5-QNFgpCtr6Ew-.ttf) format('truetype');
-      }
-      @font-face {
-        font-family: 'Montserrat';
-        font-style: normal;
-        font-weight: 700;
-        font-display: swap;
-        src: url(${GSTATIC}/JTUHjIg1_i6t8kCHKm4532VJOt5-QNFgpCuM70w-.ttf) format('truetype');
-      }
-    `;
-    document.head.appendChild(fontStyle);
-
-    // =========================================================
     // 1. ROOM CREDENTIALS (Replace with your real room & pass)
     // =========================================================
     const ROOM = "SL_VDO_r65";
@@ -121,9 +102,9 @@
     // =========================================================
     // 2. SMART BANNER LOADER (Checks main & v24.4.stable paths)
     // =========================================================
-    const IMG_HOST = "raw." + "githubusercontent.com";
-    const STABLE_IMAGES = `https://${IMG_HOST}/starterforten/si_s_tv/v24.4.stable/images`;
-    const MAIN_IMAGES = `https://${IMG_HOST}/starterforten/si_s_tv/main/images`;
+    const RAW_ROOT = atob("aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL3N0YXJ0ZXJmb3J0ZW4vc2lfc190dg==");
+    const STABLE_IMAGES = `${RAW_ROOT}/v24.4.stable/images`;
+    const MAIN_IMAGES = `${RAW_ROOT}/main/images`;
 
     const bannerCandidates = [
       "./images/bannernew.gif",
