@@ -13,18 +13,17 @@
   <iframe id="vdo" allow="camera;microphone;display-capture;autoplay;fullscreen"></iframe>
 
   <script>
-    // 1. Replace with your real room name and password locally
+    // 1. Replace with your real room name and password locally (no HASH needed)
     const ROOM = "SL_VDO_r65";
-    const HASH = "672e";
     const PASS = "SL_VDO_r65-";
 
-    // 2. Shared banner & welcome message (split so nothing is ever truncated)
+    // 2. Shared banner & welcome message
     const IMG_HOST = "https://githubusercontent.com";
     const IMG_PATH = "/starterforten/si_s_tv/v24.4.stable/images/banner.png";
     const WELCOME_MSG = encodeURIComponent("PLEASE FRAME: HEAD TO THE VERY TOP AND STAY WITHIN THE CENTRE GRIDLINES");
     const WELCOME = `welcomeimage=https://${IMG_HOST}${IMG_PATH}&welcome=${WELCOME_MSG}`;
 
-    // 3. Your 3 cleaned & fixed presets
+    // 3. Your 3 presets
     const PRESETS = {
       // LINK 1: Main Presenter - True Stereo (No Echo Cancellation) + Relay
       presenter: `s&q&ad&nomirror&grid&label&slot=10&webcam&autostart&hidemenu&hidehome&relay&holdwithvideo&${WELCOME}`,
@@ -41,8 +40,13 @@
     const role = urlParams.get("role") || "guest";
     const flags = PRESETS[role] || PRESETS.guest;
 
-    // 5. Load VDO.Ninja cleanly inside the iframe
-    document.getElementById("vdo").src = `./index.html?room=${ROOM}&hash=${HASH}&${flags}&password=${PASS}`;
+    // 5. Build the target VDO.Ninja URL dynamically from your current site path
+    const baseUrl = window.location.origin + window.location.pathname.replace(/\/[^\/]*$/, "/");
+    const targetUrl = `${baseUrl}?room=${ROOM}&${flags}&password=${PASS}`;
+
+    // 6. Load your landing page first inside the hidden iframe
+    document.getElementById("vdo").src = `./landing/index-obf.html?${targetUrl}`;
   </script>
 </body>
 </html>
+
