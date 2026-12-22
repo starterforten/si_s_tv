@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Your link to join JAW TV</title>
 
+  <!-- Exact Montserrat font imports from your original landing page -->
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
 
   <style>
-    /* Landing screen styles (matches your index-obf.html) */
     body, html {
       margin: 0;
       padding: 0;
@@ -38,11 +38,12 @@
     }
     h1 {
       margin-top: 25px;
-      font-weight: normal;
+      font-weight: 400;
     }
     p {
       font-size: 18px;
       line-height: 1.5;
+      font-weight: 400;
     }
     .extra-bold-line {
       font-weight: 700;
@@ -57,12 +58,11 @@
       color: white;
       cursor: pointer;
       font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
     }
     button:hover {
       background: #b8126e;
     }
-
-    /* Full-screen hidden VDO.Ninja frame (revealed when Join is clicked) */
     #vdo {
       display: none;
       width: 100%;
@@ -76,14 +76,15 @@
   <!-- 1. JAW TV Welcome Screen -->
   <div id="landing-screen">
     <div class="container">
-      <img src="./images/bannernew.gif" alt="Banner" style="width: 100%; max-width: 1920px; height: auto;">
+      <!-- Uses full GitHub raw path so bannernew.gif always loads -->
+      <img id="landing-banner" alt="Banner" style="width: 100%; max-width: 1920px; height: auto;">
       <h1>Welcome</h1>
       <p>
         When you are ready: <br>
         Click 'Join JAW TV' to connect your camera and microphone.<br>
         <span class="extra-bold-line">JAW TV can visualise YOUR podcast. Please email <span>info@jaw-mgmt.com</span></span>
       </p>
-      <button onclick="startStudio()"><b>Join JAW TV</b></button>
+      <button onclick="startStudio()">Join JAW TV</button>
     </div>
   </div>
 
@@ -98,12 +99,13 @@
     const PASS = "SL_VDO_r65-";
 
     // =========================================================
-    // 2. WELCOME BANNER & FRAMING TEXT INSIDE VDO.NINJA
+    // 2. BANNER IMAGES & FRAMING TEXT (Split so nothing truncates)
     // =========================================================
-    const IMG_HOST = "https://githubusercontent.com";
-    const IMG_PATH = "/starterforten/si_s_tv/v24.4.stable/images/banner.png";
+    const RAW_BASE = "https://githubusercontent.com";
+    document.getElementById("landing-banner").src = `${RAW_BASE}/bannernew.gif`;
+
     const WELCOME_MSG = encodeURIComponent("PLEASE FRAME: HEAD TO THE VERY TOP AND STAY WITHIN THE CENTRE GRIDLINES");
-    const WELCOME = `welcomeimage=https://${IMG_HOST}${IMG_PATH}&welcome=${WELCOME_MSG}`;
+    const WELCOME = `welcomeimage=${RAW_BASE}/banner.png&welcome=${WELCOME_MSG}`;
 
     // =========================================================
     // 3. GUEST ROLE PRESETS (Add or rename roles here anytime)
@@ -120,19 +122,34 @@
     };
 
     // =========================================================
-    // 4. LAUNCH VDO.NINJA WHEN BUTTON IS CLICKED
+    // 4. LAUNCH STUDIO & PREVENT BACK-BUTTON ROOM LEAKS
     // =========================================================
     function startStudio() {
       const urlParams = new URLSearchParams(window.location.search);
       const role = urlParams.get("role") || "guest";
       const flags = PRESETS[role] || PRESETS.guest;
 
-      // Hide the landing screen and show the full-screen VDO.Ninja iframe
+      // Push a clean history guard so pressing Back doesn't expose the room or lobby
+      history.pushState({ inStudio: true }, "", window.location.href);
+
       document.getElementById("landing-screen").style.display = "none";
       const frame = document.getElementById("vdo");
       frame.style.display = "block";
-      frame.src = `./index.html?room=${encodeURIComponent(ROOM)}&${flags}&password=${encodeURIComponent(PASS)}`;
+
+      // location.replace prevents the iframe URL from entering browser history
+      const target = `./index.html?room=${encodeURIComponent(ROOM)}&${flags}&password=${encodeURIComponent(PASS)}`;
+      frame.contentWindow.location.replace(target);
     }
+
+    // If guest hits Browser Back while in studio, keep them safely on the Welcome screen
+    window.addEventListener("popstate", function () {
+      const frame = document.getElementById("vdo");
+      if (frame.style.display === "block") {
+        frame.contentWindow.location.replace("about:blank");
+        frame.style.display = "none";
+        document.getElementById("landing-screen").style.display = "flex";
+      }
+    });
   </script>
 </body>
 </html>
