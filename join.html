@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio Join</title>
+  <style>
+    body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #000; }
+    iframe { width: 100%; height: 100%; border: 0; display: block; }
+  </style>
+</head>
+<body>
+  <iframe id="vdo" allow="camera;microphone;display-capture;autoplay;fullscreen"></iframe>
+
+  <script>
+    // 1. Replace with your real room name and password locally
+    const ROOM = "SL_VDO_r65";
+    const HASH = "672e";
+    const PASS = "SL_VDO_r65-";
+
+    // 2. Shared banner & welcome message (split so nothing is ever truncated)
+    const IMG_HOST = "https://githubusercontent.com";
+    const IMG_PATH = "/starterforten/si_s_tv/v24.4.stable/images/banner.png";
+    const WELCOME_MSG = encodeURIComponent("PLEASE FRAME: HEAD TO THE VERY TOP AND STAY WITHIN THE CENTRE GRIDLINES");
+    const WELCOME = `welcomeimage=https://${IMG_HOST}${IMG_PATH}&welcome=${WELCOME_MSG}`;
+
+    // 3. Your 3 cleaned & fixed presets
+    const PRESETS = {
+      // LINK 1: Main Presenter - True Stereo (No Echo Cancellation) + Relay
+      presenter: `s&q&ad&nomirror&grid&label&slot=10&webcam&autostart&hidemenu&hidehome&relay&holdwithvideo&${WELCOME}`,
+
+      // LINK 2: Normal Guest - Echo Cancellation + Relay
+      guest_relay: `s&q&ad&aec=1&nomirror&grid&label&slot=10&webcam&autostart&hidemenu&hidehome&relay&holdwithvideo&${WELCOME}`,
+
+      // LINK 3: Normal Guest - Echo Cancellation + No Relay
+      guest: `s&q&ad&aec=1&nomirror&grid&label&slot=10&webcam&autostart&hidemenu&hidehome&holdwithvideo&${WELCOME}`
+    };
+
+    // 4. Route based on ?role= (defaults to 'guest' if omitted)
+    const urlParams = new URLSearchParams(window.location.search);
+    const role = urlParams.get("role") || "guest";
+    const flags = PRESETS[role] || PRESETS.guest;
+
+    // 5. Load VDO.Ninja cleanly inside the iframe
+    document.getElementById("vdo").src = `./index.html?room=${ROOM}&hash=${HASH}&${flags}&password=${PASS}`;
+  </script>
+</body>
+</html>
