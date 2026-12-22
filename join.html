@@ -3,27 +3,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Studio Join</title>
+  <title>Your link to join JAW TV</title>
   <style>
-    body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #000; }
+    /* Full-screen borderless container for the landing page & VDO.Ninja */
+    body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #111; }
     iframe { width: 100%; height: 100%; border: 0; display: block; }
   </style>
 </head>
 <body>
+  <!-- Camera & mic permissions are granted to the inner iframe -->
   <iframe id="vdo" allow="camera;microphone;display-capture;autoplay;fullscreen"></iframe>
 
   <script>
-    // 1. Replace with your real room name and password locally (no HASH needed)
-    const ROOM = "SL_VDO_r65";
-    const PASS = "SL_VDO_r65-";
+    // =========================================================
+    // 1. ROOM CREDENTIALS (Replace with your real room & pass)
+    // =========================================================
+    const ROOM = "YOUR_ROOM";
+    const PASS = "YOUR_PASS";
 
-    // 2. Shared banner & welcome message
+    // =========================================================
+    // 2. WELCOME BANNER & FRAMING TEXT
+    // =========================================================
     const IMG_HOST = "https://githubusercontent.com";
     const IMG_PATH = "/starterforten/si_s_tv/v24.4.stable/images/banner.png";
     const WELCOME_MSG = encodeURIComponent("PLEASE FRAME: HEAD TO THE VERY TOP AND STAY WITHIN THE CENTRE GRIDLINES");
     const WELCOME = `welcomeimage=https://${IMG_HOST}${IMG_PATH}&welcome=${WELCOME_MSG}`;
 
-    // 3. Your 3 presets
+    // =========================================================
+    // 3. GUEST ROLE PRESETS (Add or rename roles here anytime)
+    // =========================================================
     const PRESETS = {
       // LINK 1: Main Presenter - True Stereo (No Echo Cancellation) + Relay
       presenter: `s&q&ad&nomirror&grid&label&slot=10&webcam&autostart&hidemenu&hidehome&relay&holdwithvideo&${WELCOME}`,
@@ -35,18 +43,24 @@
       guest: `s&q&ad&aec=1&nomirror&grid&label&slot=10&webcam&autostart&hidemenu&hidehome&holdwithvideo&${WELCOME}`
     };
 
-    // 4. Route based on ?role= (defaults to 'guest' if omitted)
+    // =========================================================
+    // 4. READ ?role= FROM URL (Defaults to 'guest' if omitted)
+    // =========================================================
     const urlParams = new URLSearchParams(window.location.search);
     const role = urlParams.get("role") || "guest";
     const flags = PRESETS[role] || PRESETS.guest;
 
-    // 5. Build the target VDO.Ninja URL dynamically from your current site path
+    // =========================================================
+    // 5. BUILD & ENCODE DESTINATION URL FOR index-obf.html
+    // =========================================================
+    // Automatically resolves to https://github.io
     const baseUrl = window.location.origin + window.location.pathname.replace(/\/[^\/]*$/, "/");
-    const targetUrl = `${baseUrl}?room=${ROOM}&${flags}&password=${PASS}`;
 
-    // 6. Load your landing page first inside the hidden iframe
-    document.getElementById("vdo").src = `./landing/index-obf.html?${targetUrl}`;
+    // encodeURIComponent(PASS) ensures special symbols in passwords never break
+    const targetUrl = `${baseUrl}?room=${encodeURIComponent(ROOM)}&${flags}&password=${encodeURIComponent(PASS)}`;
+
+    // Encode the entire targetUrl so index-obf.html's decodeURIComponent() restores it intact
+    document.getElementById("vdo").src = `./landing/index-obf.html?${encodeURIComponent(targetUrl)}`;
   </script>
 </body>
 </html>
-
